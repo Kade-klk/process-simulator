@@ -1,0 +1,63 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Subscription, interval } from 'rxjs';
+import { SimulationStatus } from '../process';
+import { ApiService } from '../api.service';
+
+@Component({
+  selector: 'app-simulation-control',
+  standalone: false,
+  templateUrl: './simulation-control.html',
+  styleUrl: './simulation-control.css',
+})
+export class SimulationControl implements OnInit, OnDestroy {
+  simulationStatus: SimulationStatus | null = null;
+  selectedAlgorithm: string = 'fifo';
+  private subscription: Subscription = new Subscription();
+
+  constructor(private apiService: ApiService) {}
+
+  ngOnInit() {
+    this.loadSimulationStatus();
+    // Poll for status updates every 1 second
+    this.subscription = interval(1000).subscribe(() => {
+      this.loadSimulationStatus();
+    });
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
+
+  loadSimulationStatus() {
+    this.apiService.getSimulationStatus().subscribe({
+      next: (status) => {
+        this.simulationStatus = status;
+      },
+      error: (error) => {
+        console.error('Error loading simulation status:', error);
+      }
+    });
+  }
+
+  startSimulation() {
+    this.apiService.startSimulation(this.selectedAlgorithm).subscribe({
+      next: () => {
+        console.log('Simulation started');
+      },
+      error: (error) => {
+        console.error('Error starting simulation:', error);
+      }
+    });
+  }
+
+  stopSimulation() {
+    this.apiService.stopSimulation().subscribe({
+      next: () => {
+        console.log('Simulation stopped');
+      },
+      error: (error) => {
+        console.error('Error stopping simulation:', error);
+      }
+    });
+  }
+}

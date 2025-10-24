@@ -1,0 +1,181 @@
+<div class="process-list">
+  <div class="table-controls">
+    <div class="table-info">
+      <span class="table-count">Mostrando {{ processes.length }} procesos</span>
+    </div>
+    <div class="table-actions">
+      <button class="btn btn-secondary" (click)="refreshProcesses()">
+        <span class="btn-icon">🔄</span>
+        Actualizar
+      </button>
+      <button class="btn btn-primary" (click)="exportProcesses()">
+        <span class="btn-icon">📊</span>
+        Exportar
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="process-table">
+      <thead>
+        <tr>
+          <th class="col-pid">
+            <span class="col-header">PID</span>
+            <span class="col-tooltip" title="Process ID">ℹ️</span>
+          </th>
+          <th class="col-name">
+            <span class="col-header">Nombre</span>
+          </th>
+          <th class="col-arrival">
+            <span class="col-header">Llegada</span>
+            <span class="col-tooltip" title="Tiempo de llegada">⏰</span>
+          </th>
+          <th class="col-burst">
+            <span class="col-header">Ráfaga</span>
+            <span class="col-tooltip" title="Tiempo de ráfaga total">⚡</span>
+          </th>
+          <th class="col-remaining">
+            <span class="col-header">Restante</span>
+            <span class="col-tooltip" title="Tiempo restante de ejecución">⏳</span>
+          </th>
+          <th class="col-priority">
+            <span class="col-header">Prioridad</span>
+            <span class="col-tooltip" title="Prioridad del proceso (menor = mayor prioridad)">⭐</span>
+          </th>
+          <th class="col-state">
+            <span class="col-header">Estado</span>
+            <span class="col-tooltip" title="Estado actual del proceso">🔄</span>
+          </th>
+          <th class="col-start">
+            <span class="col-header">Inicio</span>
+            <span class="col-tooltip" title="Tiempo de inicio de ejecución">▶️</span>
+          </th>
+          <th class="col-finish">
+            <span class="col-header">Fin</span>
+            <span class="col-tooltip" title="Tiempo de finalización">⏹️</span>
+          </th>
+          <th class="col-waiting">
+            <span class="col-header">Espera</span>
+            <span class="col-tooltip" title="Tiempo total de espera">⏸️</span>
+          </th>
+          <th class="col-turnaround">
+            <span class="col-header">Retorno</span>
+            <span class="col-tooltip" title="Tiempo de retorno total">🔄</span>
+          </th>
+          <th class="col-actions">
+            <span class="col-header">Acciones</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let process of processes" [class]="getProcessClass(process)" (click)="showProcessDetails(process)">
+          <td class="col-pid">{{ process.id }}</td>
+          <td class="col-name">{{ process.name }}</td>
+          <td class="col-arrival">{{ process.arrival_time }}</td>
+          <td class="col-burst">{{ process.burst_time }}</td>
+          <td class="col-remaining">{{ process.remaining_time || 0 }}</td>
+          <td class="col-priority">{{ process.priority }}</td>
+          <td class="col-state">
+            <span class="status-badge" [class]="getStatusClass(process.state)">
+              {{ getStatusText(process.state) }}
+            </span>
+          </td>
+          <td class="col-start">{{ process.start_time !== null ? process.start_time : '-' }}</td>
+          <td class="col-finish">{{ process.finish_time !== null ? process.finish_time : '-' }}</td>
+          <td class="col-waiting">{{ calculateWaitingTime(process) }}</td>
+          <td class="col-turnaround">{{ calculateTurnaroundTime(process) }}</td>
+          <td class="col-actions">
+            <div class="action-buttons">
+              <button class="btn btn-icon btn-edit" (click)="editProcess(process); $event.stopPropagation()" title="Editar proceso">
+                ✏️
+              </button>
+              <button class="btn btn-icon btn-delete" (click)="deleteProcess(process.id); $event.stopPropagation()" title="Eliminar proceso">
+                🗑️
+              </button>
+              <button class="btn btn-icon btn-details" (click)="showProcessDetails(process); $event.stopPropagation()" title="Ver detalles">
+                👁️
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="processes.length === 0" class="empty-row">
+          <td colspan="12" class="empty-message">
+            <div class="empty-state">
+              <span class="empty-icon">📋</span>
+              <span class="empty-text">No hay procesos para mostrar</span>
+              <span class="empty-subtext">Agregue procesos usando el formulario de la derecha</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Process Details Modal -->
+  <div *ngIf="selectedProcess" class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Detalles del Proceso {{ selectedProcess.id }}</h3>
+        <button class="modal-close" (click)="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="process-details-grid">
+          <div class="detail-item">
+            <label>ID del Proceso:</label>
+            <span>{{ selectedProcess.id }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Nombre:</label>
+            <span>{{ selectedProcess.name }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Tiempo de Llegada:</label>
+            <span>{{ selectedProcess.arrival_time }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Tiempo de Ráfaga:</label>
+            <span>{{ selectedProcess.burst_time }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Tiempo Restante:</label>
+            <span>{{ selectedProcess.remaining_time || 0 }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Prioridad:</label>
+            <span>{{ selectedProcess.priority }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Estado:</label>
+            <span class="status-badge" [class]="getStatusClass(selectedProcess.state)">
+              {{ getStatusText(selectedProcess.state) }}
+            </span>
+          </div>
+          <div class="detail-item">
+            <label>Tiempo de Inicio:</label>
+            <span>{{ selectedProcess.start_time !== null ? selectedProcess.start_time : 'No iniciado' }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Tiempo de Finalización:</label>
+            <span>{{ selectedProcess.finish_time !== null ? selectedProcess.finish_time : 'No finalizado' }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Tiempo de Espera:</label>
+            <span>{{ calculateWaitingTime(selectedProcess) }}</span>
+          </div>
+          <div class="detail-item">
+            <label>Tiempo de Retorno:</label>
+            <span>{{ calculateTurnaroundTime(selectedProcess) }}</span>
+          </div>
+          <div class="detail-item" *ngIf="selectedProcess.blocked_reason">
+            <label>Razón de Bloqueo:</label>
+            <span>{{ selectedProcess.blocked_reason }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeModal()">Cerrar</button>
+        <button class="btn btn-primary" (click)="editProcess(selectedProcess)">Editar Proceso</button>
+      </div>
+    </div>
+  </div>
+</div>

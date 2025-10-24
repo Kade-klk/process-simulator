@@ -1,0 +1,28 @@
+.charts {
+  width: 100%;
+}
+
+.charts h2 {
+  margin-bottom: 20px;
+  color: #1f2937;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.chart-container {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.chart-container canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Chart.js custom styles */
+.chart-container .chartjs-render-monitor {
+  border-radius: 8px;
+}

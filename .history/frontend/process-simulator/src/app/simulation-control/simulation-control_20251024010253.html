@@ -1,0 +1,32 @@
+<div class="simulation-control">
+  <div *ngIf="controlTab === 'basic'">
+    <h2>Control Básico</h2>
+    <div class="status">
+      <p>Tiempo Actual: {{ simulationStatus?.current_time || 0 }}</p>
+      <p>Uso de CPU: {{ simulationStatus?.cpu_usage?.toFixed(2) || 0 }}%</p>
+      <p>Uso de Memoria: {{ simulationStatus?.memory_usage?.toFixed(2) || 0 }}%</p>
+      <p>Estado: {{ simulationStatus?.is_running ? 'Ejecutándose' : 'Detenido' }}</p>
+      <p>Procesos Completados: {{ simulationStatus?.completed_processes || 0 }}/{{ simulationStatus?.total_processes || 0 }}</p>
+      <p>Throughput: {{ simulationStatus?.throughput?.toFixed(3) || 0 }}</p>
+      <p>Tiempo Promedio de Espera: {{ simulationStatus?.average_waiting_time?.toFixed(2) || 0 }}</p>
+    </div>
+    <div class="controls">
+      <label for="algorithm">Algoritmo:</label>
+      <select id="algorithm" [(ngModel)]="selectedAlgorithm" name="algorithm">
+        <option value="fifo">FIFO</option>
+        <option value="round_robin">Round Robin</option>
+        <option value="priority">Prioridad</option>
+        <option value="multilevel">Multinivel</option>
+      </select>
+      <div class="btn-group">
+        <button class="start-btn" (click)="startSimulation()" [disabled]="simulationStatus?.is_running">▶️ Iniciar</button>
+        <button class="pause-btn" (click)="pauseSimulation()" [disabled]="!simulationStatus?.is_running">⏸️ Pausar</button>
+        <button class="resume-btn" (click)="resumeSimulation()" [disabled]="!simulationStatus?.is_running">▶️ Reanudar</button>
+        <button class="stop-btn" (click)="stopSimulation()" [disabled]="!simulationStatus?.is_running">⏹️ Detener</button>
+        <button class="reset-btn" (click)="resetSimulation()">🔄 Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="controlTab === 'advanced'">
+</div>

@@ -1,0 +1,26 @@
+<div class="process-form">
+  <h2>Agregar Nuevo Proceso</h2>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="id">ID:</label>
+      <input type="number" id="id" [(ngModel)]="process.id" name="id" required>
+    </div>
+    <div class="form-group">
+      <label for="name">Nombre:</label>
+      <input type="text" id="name" [(ngModel)]="process.name" name="name" required>
+    </div>
+    <div class="form-group">
+      <label for="arrival_time">Tiempo de Llegada:</label>
+      <input type="number" id="arrival_time" [(ngModel)]="process.arrival_time" name="arrival_time" required>
+    </div>
+    <div class="form-group">
+      <label for="burst_time">Tiempo de Ejecución:</label>
+      <input type="number" id="burst_time" [(ngModel)]="process.burst_time" name="burst_time" required min="1">
+    </div>
+    <div class="form-group">
+      <label for="priority">Prioridad:</label>
+      <input type="number" id="priority" [(ngModel)]="process.priority" name="priority" required>
+    </div>
+    <button type="submit">Agregar Proceso</button>
+  </form>
+</div>

@@ -1,0 +1,15 @@
+# Dependencias de Node
+node_modules/
+dist/
+.angular/
+
+# Archivos del entorno o configuración
+.env
+.env.local
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

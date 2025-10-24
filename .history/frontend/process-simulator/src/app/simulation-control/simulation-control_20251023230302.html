@@ -1,0 +1,19 @@
+<div class="simulation-control">
+  <div *ngIf="controlTab === 'basic'">
+    <h2>Control Básico</h2>
+    <div class="status">
+      <p>Tiempo Actual: {{ simulationStatus?.current_time || 0 }}</p>
+      <p>Uso de CPU: {{ simulationStatus?.cpu_usage?.toFixed(2) || 0 }}%</p>
+      <p>Uso de Memoria: {{ simulationStatus?.memory_usage?.toFixed(2) || 0 }}%</p>
+      <p>Estado: {{ simulationStatus?.is_running ? 'Ejecutándose' : 'Detenido' }}</p>
+    </div>
+    <label for="algorithm">Algorithm:</label>
+    <select id="algorithm" [(ngModel)]="selectedAlgorithm" name="algorithm">
+      <option value="fifo">FIFO</option>
+      <option value="round_robin">Round Robin</option>
+      <option value="priority">Priority</option>
+    </select>
+    <button (click)="startSimulation()" [disabled]="simulationStatus?.is_running">Start</button>
+    <button (click)="stopSimulation()" [disabled]="!simulationStatus?.is_running">Stop</button>
+  </div>
+</div>

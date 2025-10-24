@@ -1,0 +1,34 @@
+from typing import List, Optional
+from .main import Process, ProcessState, processes
+
+class ValidationService:
+    @staticmethod
+    def validate_unique_pid(pid: int, exclude_pid: Optional[int] = None) -> bool:
+        """Check if PID is unique among existing processes"""
+        for p in processes:
+            if p.id == pid and p.id != exclude_pid:
+                return False
+        return True
+
+    @staticmethod
+    def validate_parent_exists(parent_pid: Optional[int]) -> bool:
+        """Check if parent process exists"""
+        if parent_pid is None:
+            return True
+        return any(p.id == parent_pid for p in processes)
+
+    @staticmethod
+    def validate_burst_time(burst_time: int, remaining_time: Optional[int] = None) -> bool:
+        """Validate burst time is positive and >= remaining time if provided"""
+        if burst_time <= 0:
+            return False
+        if remaining_time is not None and burst_time < remaining_time:
+            return False
+        return True
+
+    @staticmethod
+    def validate_priority(priority: int) -> bool:
+        """Validate priority is between 1 and 5"""
+        return 1 <= priority <= 5
+
+    @staticmethod

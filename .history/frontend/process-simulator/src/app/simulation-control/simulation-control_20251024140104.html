@@ -1,0 +1,101 @@
+<div class="simulation-control">
+  <div *ngIf="controlTab === 'basic'">
+    <h2>Control Básico</h2>
+    <div class="status">
+      <p>Tiempo Actual: {{ simulationStatus?.current_time || 0 }}</p>
+      <p>Uso de CPU: {{ simulationStatus?.cpu_usage?.toFixed(2) || 0 }}%</p>
+      <p>Uso de Memoria: {{ simulationStatus?.memory_usage?.toFixed(2) || 0 }}%</p>
+      <p>Estado: {{ simulationStatus?.is_running ? 'Ejecutándose' : 'Detenido' }}</p>
+      <p>Procesos Completados: {{ simulationStatus?.completed_processes || 0 }}/{{ simulationStatus?.total_processes || 0 }}</p>
+      <p>Throughput: {{ simulationStatus?.throughput?.toFixed(3) || 0 }}</p>
+      <p>Tiempo Promedio de Espera: {{ simulationStatus?.average_waiting_time?.toFixed(2) || 0 }}</p>
+    </div>
+    <div class="controls">
+      <label for="algorithm">Algoritmo:</label>
+      <select id="algorithm" [(ngModel)]="selectedAlgorithm" name="algorithm">
+        <option value="fifo">FIFO</option>
+        <option value="round_robin">Round Robin</option>
+        <option value="priority">Prioridad</option>
+        <option value="multilevel">Multinivel</option>
+      </select>
+      <div class="btn-group">
+        <button class="start-btn" (click)="startSimulation()" [disabled]="simulationStatus?.is_running"> Iniciar</button>
+        <button class="pause-btn" (click)="pauseSimulation()" [disabled]="!simulationStatus?.is_running"> Pausar</button>
+        <button class="resume-btn" (click)="resumeSimulation()" [disabled]="!simulationStatus?.is_running">▶️ Reanudar</button>
+        <!-- <button class="stop-btn" (click)="stopSimulation()" [disabled]="!simulationStatus?.is_running">⏹️ Detener</button> -->
+        <button class="reset-btn" (click)="resetSimulation()">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="controlTab === 'advanced'">
+    <h2>Control Avanzado</h2>
+    <div class="advanced-controls">
+      <div class="control-group">
+        <label for="timeQuantum">Quantum de Tiempo (RR):</label>
+        <input type="number" id="timeQuantum" [(ngModel)]="timeQuantum" name="timeQuantum" min="1" max="10">
+      </div>
+      <div class="control-group">
+        <label for="preemption">Preempción:</label>
+        <select id="preemption" [(ngModel)]="preemptionEnabled" name="preemption">
+          <option [value]="true">Habilitada</option>
+          <option [value]="false">Deshabilitada</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="blocking">Bloqueo Cooperativo:</label>
+        <select id="blocking" [(ngModel)]="blockingEnabled" name="blocking">
+          <option [value]="true">Habilitado</option>
+          <option [value]="false">Deshabilitado</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="algorithm">Algoritmo:</label>
+        <select id="algorithm" [(ngModel)]="selectedAlgorithm" name="algorithm">
+          <option value="fifo">FIFO</option>
+          <option value="round_robin">Round Robin</option>
+          <option value="priority">Prioridad</option>
+          <option value="multilevel">Multinivel</option>
+        </select>
+      </div>
+      <div class="btn-group">
+        <button class="start-btn" (click)="startSimulation()" [disabled]="simulationStatus?.is_running">Iniciar</button>
+        <button class="pause-btn" (click)="pauseSimulation()" [disabled]="!simulationStatus?.is_running"> Pausar</button>
+        <!-- <button class="stop-btn" (click)="stopSimulation()" [disabled]="!simulationStatus?.is_running">Detener</button> -->
+        <button class="reset-btn" (click)="resetSimulation()"> Reiniciar</button>
+        <button class="step-btn" (click)="stepSimulation()" [disabled]="!simulationStatus?.is_running">Paso a Paso</button>
+      </div>
+      <button class="apply-btn" (click)="applyAdvancedSettings()">Aplicar Configuración</button>
+
+      <div class="process-form" *ngIf="showProcessForm">
+        <h4>{{ editingProcess ? 'Editar Proceso' : 'Crear Nuevo Proceso' }}</h4>
+        <form (ngSubmit)="saveProcess()">
+          <div class="form-group">
+            <label for="processName">Nombre:</label>
+            <input type="text" id="processName" [(ngModel)]="newProcess.name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="arrivalTime">Tiempo de Llegada:</label>
+            <input type="number" id="arrivalTime" [(ngModel)]="newProcess.arrival_time" name="arrival_time" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="burstTime">Tiempo de Ráfaga:</label>
+            <input type="number" id="burstTime" [(ngModel)]="newProcess.burst_time" name="burst_time" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="priority">Prioridad:</label>
+            <input type="number" id="priority" [(ngModel)]="newProcess.priority" name="priority" min="1" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="save-btn">{{ editingProcess ? 'Actualizar' : 'Crear' }}</button>
+            <button type="button" class="cancel-btn" (click)="cancelProcessForm()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div class="process-actions">
+        <button class="create-btn" (click)="showCreateProcessForm()">➕ Crear Proceso</button>
+        <button class="refresh-btn" (click)="loadProcesses()">🔄 Actualizar Lista</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,145 @@
+<div class="process-list">
+  <!-- Procesos Ejecutando -->
+  <div class="state-section running-section">
+    <h3 class="state-header running-header">
+      <span class="state-icon">🟢</span>
+      Procesos Ejecutando
+      <span class="process-count">{{ getRunningProcesses().length }}</span>
+    </h3>
+    <div class="state-description">
+      Solo puede haber un proceso ejecutándose al mismo tiempo (sistema monoprocesador).
+      El proceso tiene todos los recursos asignados, incluido el procesador.
+    </div>
+    <table class="process-table" *ngIf="getRunningProcesses().length > 0">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Nombre</th>
+          <th>Llegada</th>
+          <th>Ejecución</th>
+          <th>Restante</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+          <th>Inicio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let process of getRunningProcesses()">
+          <td>{{ process.id }}</td>
+          <td>{{ process.name }}</td>
+          <td>{{ process.arrival_time }}</td>
+          <td>{{ process.burst_time }}</td>
+          <td>{{ process.remaining_time }}</td>
+          <td>{{ process.priority }}</td>
+          <td>
+            <span class="state-pill state-{{ process.state }}">
+              {{ process.state }}
+            </span>
+          </td>
+          <td>{{ process.start_time || '-' }}</td>
+          <td>
+            <button class="delete-btn" (click)="deleteProcess(process.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty-state" *ngIf="getRunningProcesses().length === 0">No hay procesos ejecutándose</p>
+  </div>
+
+  <!-- Procesos Listos -->
+  <div class="state-section ready-section">
+    <h3 class="state-header ready-header">
+      <span class="state-icon">🔵</span>
+      Procesos Listos
+      <span class="process-count">{{ getReadyProcesses().length }}</span>
+    </h3>
+    <div class="state-description">
+      Tienen todos los recursos excepto el procesador. Esperan ser planificados según la política seleccionada.
+      Pueden haber varios procesos en este estado simultáneamente.
+    </div>
+    <table class="process-table" *ngIf="getReadyProcesses().length > 0">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Nombre</th>
+          <th>Llegada</th>
+          <th>Ejecución</th>
+          <th>Restante</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+          <th>Inicio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let process of getReadyProcesses()">
+          <td>{{ process.id }}</td>
+          <td>{{ process.name }}</td>
+          <td>{{ process.arrival_time }}</td>
+          <td>{{ process.burst_time }}</td>
+          <td>{{ process.priority }}</td>
+          <td>{{ process.remaining_time }}</td>
+          <td>
+            <span class="state-pill state-{{ process.state }}">
+              {{ process.state }}
+            </span>
+          </td>
+          <td>{{ process.start_time || '-' }}</td>
+          <td>
+            <button class="delete-btn" (click)="deleteProcess(process.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty-state" *ngIf="getReadyProcesses().length === 0">No hay procesos listos</p>
+  </div>
+
+  <!-- Procesos Bloqueados -->
+  <div class="state-section blocked-section">
+    <h3 class="state-header blocked-header">
+      <span class="state-icon">🔴</span>
+      Procesos Bloqueados
+      <span class="process-count">{{ getBlockedProcesses().length }}</span>
+    </h3>
+    <div class="state-description">
+      No tienen todos los recursos necesarios o esperan una señal de sincronización.
+      Están excluidos temporalmente de la competencia por el procesador.
+    </div>
+    <table class="process-table" *ngIf="getBlockedProcesses().length > 0">
+      <thead>
+        <tr>
+          <th>PID</th>
+          <th>Nombre</th>
+          <th>Llegada</th>
+          <th>Ejecución</th>
+          <th>Restante</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+          <th>Razón</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let process of getBlockedProcesses()">
+          <td>{{ process.id }}</td>
+          <td>{{ process.name }}</td>
+          <td>{{ process.arrival_time }}</td>
+          <td>{{ process.burst_time }}</td>
+          <td>{{ process.remaining_time }}</td>
+          <td>{{ process.priority }}</td>
+          <td>
+            <span class="state-pill state-{{ process.state }}">
+              {{ process.state }}
+            </span>
+          </td>
+          <td>{{ process.blocked_reason || 'Bloqueado' }}</td>
+          <td>
+            <button class="delete-btn" (click)="deleteProcess(process.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty-state" *ngIf="getBlockedProcesses().length === 0">No hay procesos bloqueados</p>
+  </div>
+</div>

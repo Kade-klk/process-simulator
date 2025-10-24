@@ -1,0 +1,100 @@
+<div class="app-container">
+  <!-- Professional Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>🖥 Simulador de Procesos - Sistema Operativo</h1>
+        <p class="header-subtitle">Sistema de planificación de procesos con algoritmos FCFS, Round Robin y Prioridad</p>
+      </div>
+      <div class="header-info">
+        <span class="algorithm-badge">Algoritmo: {{ getCurrentAlgorithm() }}</span>
+        <span class="status-badge" [class.running]="isSimulationRunning" [class.stopped]="!isSimulationRunning">
+          {{ isSimulationRunning ? '▶️ Ejecutando' : '⏸️ Detenido' }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Metrics Dashboard -->
+   <!-- se comento las metricas globales debido a que no funcionan aun jajajaja -->
+  <!-- <div class="global-metrics">
+    <div class="metric-card">
+      <div class="metric-icon">⚡</div>
+      <div class="metric-content">
+        <div class="metric-value">{{ cpuUsage }}%</div>
+        <div class="metric-label">CPU Usage</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🧠</div>
+      <div class="metric-content">
+        <div class="metric-value">{{ memoryUsage }}%</div>
+        <div class="metric-label">Memoria</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📊</div>
+      <div class="metric-content">
+        <div class="metric-value">{{ totalProcesses }}</div>
+        <div class="metric-label">Procesos Totales</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">⏱️</div>
+      <div class="metric-content">
+        <div class="metric-value">{{ currentTime }}</div>
+        <div class="metric-label">Tiempo Actual</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🔄</div>
+      <div class="metric-content">
+        <div class="metric-value">{{ activeProcesses }}</div>
+        <div class="metric-label">Procesos Activos</div>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Main Dashboard Content -->
+  <div class="main-content">
+    <!-- Process Tables Column -->
+    <div class="column left-column">
+      <div class="card">
+        <h2>📋 Tabla BCP - Procesos del Sistema</h2>
+        <app-process-list></app-process-list>
+      </div>
+    </div>
+
+    <!-- Charts and Analytics Column -->
+    <div class="column center-column">
+      <div class="card">
+        <h2>📈 Uso de Recursos en Tiempo Real</h2>
+        <div class="chart-tabs">
+          <button class="tab-button active" (click)="setActiveTab('system')">Sistema</button>
+          <button class="tab-button" (click)="setActiveTab('processes')">Procesos</button>
+        </div>
+        <app-charts></app-charts>
+      </div>
+    </div>
+
+    <!-- Controls Column -->
+    <div class="column right-column">
+      <div class="card">
+        <h2>🎛️ Controles de Simulación</h2>
+        <div class="tabs">
+          <button class="tab-button active" (click)="setControlTab('basic')">Básico</button>
+          <button class="tab-button" (click)="setControlTab('advanced')">Avanzado</button>
+        </div>
+        <app-simulation-control [controlTab]="controlTab"></app-simulation-control>
+      </div>
+    <!-- en este contenedor se muestra la creacion de los diferentes procesos pero se bloquea para añadir esto -->
+    <!-- en control de simulación avanzado -->
+      <!-- <div class="card">
+        <h2>➕ Gestión de Procesos</h2>
+        <app-process-form></app-process-form>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+<router-outlet />

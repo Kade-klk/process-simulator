@@ -1,0 +1,46 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>Simulador de Procesos – Sistema Operativo</h1>
+    <p>Política de Planificación: {{ getCurrentAlgorithm() }} | Procesos Activos: {{ getActiveProcessesCount() }}</p>
+  </header>
+
+  <div class="main-content">
+    <div class="column left-column">
+      <div class="card">
+        <h2>Tabla de Procesos</h2>
+        <app-process-list></app-process-list>
+      </div>
+    </div>
+
+    <div class="column center-column">
+      <div class="card">
+        <h2>Uso de Recursos en Tiempo Real</h2>
+        <div class="chart-tabs">
+          <button class="tab-button active" (click)="setActiveTab('system')">Sistema</button>
+          <button class="tab-button" (click)="setActiveTab('processes')">Procesos</button>
+        </div>
+        <app-charts></app-charts>
+      </div>
+    </div>
+
+    <div class="column right-column">
+      <div class="card">
+        <div class="tabs">
+          <button class="tab-button active" (click)="setControlTab('basic')">Básico</button>
+          <button class="tab-button" (click)="setControlTab('advanced')">Avanzado</button>
+        </div>
+        <app-simulation-control></app-simulation-control>
+        <div class="process-control">
+          <h3>Control de Proceso</h3>
+          <p style="color: #666; border: 1px dashed #ccc; padding: 10px; border-radius: 5px;">Agregar o eliminar procesos aquí</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="add-process-section">
+    <app-process-form></app-process-form>
+  </div>
+</div>
+
+<router-outlet />

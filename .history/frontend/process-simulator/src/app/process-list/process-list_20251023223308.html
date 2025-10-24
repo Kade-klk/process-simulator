@@ -1,0 +1,35 @@
+<div class="process-list">
+  <h2>Processes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Arrival Time</th>
+        <th>Burst Time</th>
+        <th>Priority</th>
+        <th>Remaining Time</th>
+        <th>State</th>
+        <th>Start Time</th>
+        <th>Finish Time</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let process of processes">
+        <td>{{ process.id }}</td>
+        <td>{{ process.name }}</td>
+        <td>{{ process.arrival_time }}</td>
+        <td>{{ process.burst_time }}</td>
+        <td>{{ process.priority }}</td>
+        <td>{{ process.remaining_time }}</td>
+        <td [style.color]="getStateColor(process.state)">{{ process.state }}</td>
+        <td>{{ process.start_time || '-' }}</td>
+        <td>{{ process.finish_time || '-' }}</td>
+        <td>
+          <button (click)="deleteProcess(process.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

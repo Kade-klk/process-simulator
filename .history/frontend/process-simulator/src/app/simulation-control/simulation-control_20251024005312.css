@@ -1,0 +1,12 @@
+.simulation-control {
+  width: 100%;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.simulation-control h2 {
+  margin-bottom: 20px;
+  color: #1f2937;
+  font-size: 1.5rem;
+  font-weight: 600;
+  animation: slideDown 0.4s ease-out;
+}
